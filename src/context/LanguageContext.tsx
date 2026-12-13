@@ -9,25 +9,31 @@ interface LanguageContextType {
   t: (key: string) => string;
 }
 
+const STORAGE_KEY = 'noir_lang_v2';
+const SUPPORTED_LANGUAGES: Language[] = ['en', 'az', 'ru'];
+
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>('az');
+  const [language, setLanguageState] = useState<Language>('en');
 
   useEffect(() => {
-    const saved = localStorage.getItem('noir_lang') as Language;
-    if (saved && (saved === 'az' || saved === 'en')) {
+    const saved = localStorage.getItem(STORAGE_KEY) as Language | null;
+    if (saved && SUPPORTED_LANGUAGES.includes(saved)) {
       setLanguageState(saved);
+      document.documentElement.lang = saved;
+    } else {
+      document.documentElement.lang = 'en';
     }
   }, []);
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
-    localStorage.setItem('noir_lang', lang);
+    localStorage.setItem(STORAGE_KEY, lang);
+    document.documentElement.lang = lang;
   };
 
   const t = (key: string): string => {
-    // Helper if needed, but components mostly consume direct translation objects
     return key;
   };
 

@@ -84,6 +84,8 @@ export default function CoffeeCulture() {
                       <p className="text-xs font-mono text-cream-200/90 leading-normal">
                         {language === 'az'
                           ? 'Dəqiqlik və sevgi hər bir qurtumda hiss olunur.'
+                          : language === 'ru'
+                          ? 'Точность и страсть ощущаются в каждом глотке.'
                           : 'Precision and devotion palpable in every extraction.'}
                       </p>
                     </div>

@@ -568,12 +568,12 @@ export default function InteractiveBrewingStory() {
               {isPlaying ? (
                 <>
                   <Pause className="w-3.5 h-3.5" />
-                  <span>Fasilə</span>
+                  <span>{language === 'az' ? 'Fasilə' : language === 'ru' ? 'Пауза' : 'Pause'}</span>
                 </>
               ) : (
                 <>
                   <Play className="w-3.5 h-3.5 fill-current" />
-                  <span>Davam et</span>
+                  <span>{language === 'az' ? 'Davam et' : language === 'ru' ? 'Продолжить' : 'Play'}</span>
                 </>
               )}
             </button>
@@ -656,17 +656,31 @@ export default function InteractiveBrewingStory() {
                 ref={canvasRef}
                 className="w-full h-[360px] md:h-[420px] block cursor-pointer"
                 onClick={() => setActiveStep((prev) => (prev + 1) % steps.length)}
-                title="Klikləyərək növbəti mərhələyə keçin"
+                title={
+                  language === 'az'
+                    ? 'Klikləyərək növbəti mərhələyə keçin'
+                    : language === 'ru'
+                    ? 'Нажмите для перехода к следующему этапу'
+                    : 'Click to advance to the next stage'
+                }
               />
             </div>
 
             {/* Stage Footer Banner */}
             <div className="flex items-center justify-between text-xs text-muted-grey border-t border-beige-100 pt-3 z-10">
               <span className="text-[11px] text-espresso-900">
-                {language === 'az' ? 'Künclər 90° · Fizika simulyasiyası' : 'Square 90° Geometry · Physics Simulation'}
+                {language === 'az'
+                  ? 'Künclər 90° · Fizika simulyasiyası'
+                  : language === 'ru'
+                  ? 'Углы 90° · Симуляция физики'
+                  : 'Square 90° Geometry · Physics Simulation'}
               </span>
               <span className="text-[11px] text-caramel underline cursor-pointer" onClick={() => setActiveStep((prev) => (prev + 1) % steps.length)}>
-                {language === 'az' ? 'Növbəti mərhələ →' : 'Next stage →'}
+                {language === 'az'
+                  ? 'Növbəti mərhələ →'
+                  : language === 'ru'
+                  ? 'Следующий этап →'
+                  : 'Next stage →'}
               </span>
             </div>
           </div>
@@ -692,19 +706,31 @@ export default function InteractiveBrewingStory() {
               <div className="space-y-3 border-t border-espresso-700/60 pt-6">
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-muted-grey">
-                    {language === 'az' ? 'Optimal Hərarət' : 'Optimal Temperature'}
+                    {language === 'az'
+                      ? 'Optimal Hərarət'
+                      : language === 'ru'
+                      ? 'Оптимальная температура'
+                      : 'Optimal Temperature'}
                   </span>
                   <span className="font-mono text-cream-100">92.5 °C</span>
                 </div>
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-muted-grey">
-                    {language === 'az' ? 'Dəqiqlik Nisbəti' : 'Brew Ratio'}
+                    {language === 'az'
+                      ? 'Dəqiqlik Nisbəti'
+                      : language === 'ru'
+                      ? 'Пропорция заваривания'
+                      : 'Brew Ratio'}
                   </span>
                   <span className="font-mono text-cream-100">1 : 2.0</span>
                 </div>
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-muted-grey">
-                    {language === 'az' ? 'Ekstraksiya Təzyiqi' : 'Pump Pressure'}
+                    {language === 'az'
+                      ? 'Ekstraksiya Təzyiqi'
+                      : language === 'ru'
+                      ? 'Давление экстракции'
+                      : 'Pump Pressure'}
                   </span>
                   <span className="font-mono text-cream-100">9.0 BAR</span>
                 </div>
@@ -716,7 +742,13 @@ export default function InteractiveBrewingStory() {
               onClick={() => setActiveStep((prev) => (prev + 1) % steps.length)}
               className="mt-8 w-full py-3.5 bg-caramel hover:bg-caramel-light text-cream-100 text-xs tracking-wider uppercase font-medium flex items-center justify-center gap-2 transition-colors"
             >
-              <span>{language === 'az' ? 'Növbəti addımı izlə' : 'Inspect next step'}</span>
+              <span>
+                {language === 'az'
+                  ? 'Növbəti addımı izlə'
+                  : language === 'ru'
+                  ? 'Следующий этап'
+                  : 'Inspect next step'}
+              </span>
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>

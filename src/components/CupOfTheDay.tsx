@@ -81,7 +81,11 @@ export default function CupOfTheDay() {
               {/* Tasting Notes Chips */}
               <div className="mb-8">
                 <span className="text-xs font-mono uppercase text-muted-grey block mb-3">
-                  {language === 'az' ? 'DAD VƏ AROMA PROFİLİ:' : 'TASTING NOTES & AROMA PROFILE:'}
+                  {language === 'az'
+                    ? 'DAD VƏ AROMA PROFİLİ:'
+                    : language === 'ru'
+                    ? 'ВКУСОВОЙ И АРОМАТИЧЕСКИЙ ПРОФИЛЬ:'
+                    : 'TASTING NOTES & AROMA PROFILE:'}
                 </span>
                 <div className="flex flex-wrap gap-2">
                   {t.tastingNotes.map((note) => (
@@ -99,18 +103,26 @@ export default function CupOfTheDay() {
               <div className="grid grid-cols-2 gap-4 pt-6 border-t border-beige-100 mb-8">
                 <div>
                   <span className="text-[11px] font-mono text-muted-grey uppercase block">
-                    {language === 'az' ? 'Turşuluq' : 'Acidity'}
+                    {language === 'az' ? 'Turşuluq' : language === 'ru' ? 'Кислотность' : 'Acidity'}
                   </span>
                   <span className="text-sm font-medium text-espresso-900">
-                    {language === 'az' ? 'Parlaq Sitrus & Çiçəksilik' : 'Bright Floral & Crisp Citrus'}
+                    {language === 'az'
+                      ? 'Parlaq Sitrus & Çiçəksilik'
+                      : language === 'ru'
+                      ? 'Яркий цитрус и цветочные ноты'
+                      : 'Bright Floral & Crisp Citrus'}
                   </span>
                 </div>
                 <div>
                   <span className="text-[11px] font-mono text-muted-grey uppercase block">
-                    {language === 'az' ? 'Gövvdə (Body)' : 'Body'}
+                    {language === 'az' ? 'Gövvdə (Body)' : language === 'ru' ? 'Тело (Body)' : 'Body'}
                   </span>
                   <span className="text-sm font-medium text-espresso-900">
-                    {language === 'az' ? 'İpək kimi, Yumşaq' : 'Silky, Tea-like Elegance'}
+                    {language === 'az'
+                      ? 'İpək kimi, Yumşaq'
+                      : language === 'ru'
+                      ? 'Шелковистое, чайная лёгкость'
+                      : 'Silky, Tea-like Elegance'}
                   </span>
                 </div>
               </div>
@@ -129,7 +141,11 @@ export default function CupOfTheDay() {
                 <>
                   <Check className="w-4 h-4" />
                   <span>
-                    {language === 'az' ? 'SEÇİM BARİSTAYA BİLDİRİLDİ' : 'REQUESTED FROM BARISTA'}
+                    {language === 'az'
+                      ? 'SEÇİM BARİSTAYA BİLDİRİLDİ'
+                      : language === 'ru'
+                      ? 'ЗАПРОС ПЕРЕДАН БАРИСТА'
+                      : 'REQUESTED FROM BARISTA'}
                   </span>
                 </>
               ) : (

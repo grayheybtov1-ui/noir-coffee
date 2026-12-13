@@ -78,30 +78,22 @@ export default function Header() {
 
           {/* Right: Language Switcher & Visit CTA */}
           <div className="hidden sm:flex items-center space-x-5">
-            {/* Bilingual Switcher (AZ / EN) */}
+            {/* Trilingual Switcher (EN / AZ / RU) */}
             <div className="flex items-center border border-beige-200 bg-white/70 p-0.5">
-              <button
-                type="button"
-                onClick={() => setLanguage('az')}
-                className={`px-2.5 py-1 text-[11px] font-mono tracking-wider transition-colors ${
-                  language === 'az'
-                    ? 'bg-espresso-900 text-cream-100 font-semibold'
-                    : 'text-muted-grey hover:text-espresso-900'
-                }`}
-              >
-                AZ
-              </button>
-              <button
-                type="button"
-                onClick={() => setLanguage('en')}
-                className={`px-2.5 py-1 text-[11px] font-mono tracking-wider transition-colors ${
-                  language === 'en'
-                    ? 'bg-espresso-900 text-cream-100 font-semibold'
-                    : 'text-muted-grey hover:text-espresso-900'
-                }`}
-              >
-                EN
-              </button>
+              {(['en', 'az', 'ru'] as const).map((lang) => (
+                <button
+                  key={lang}
+                  type="button"
+                  onClick={() => setLanguage(lang)}
+                  className={`px-2.5 py-1 text-[11px] font-mono tracking-wider uppercase transition-colors ${
+                    language === lang
+                      ? 'bg-espresso-900 text-cream-100 font-semibold'
+                      : 'text-muted-grey hover:text-espresso-900'
+                  }`}
+                >
+                  {lang.toUpperCase()}
+                </button>
+              ))}
             </div>
 
             {/* Visit Us CTA Button (Square border, editorial style) */}
@@ -115,26 +107,20 @@ export default function Header() {
           </div>
 
           {/* Mobile Menu Button & Mobile Lang Toggle */}
-          <div className="flex sm:hidden items-center space-x-3">
+          <div className="flex sm:hidden items-center space-x-2">
             <div className="flex items-center border border-beige-200 bg-white p-0.5">
-              <button
-                type="button"
-                onClick={() => setLanguage('az')}
-                className={`px-2 py-0.5 text-[10px] font-mono ${
-                  language === 'az' ? 'bg-espresso-900 text-cream-100' : 'text-muted-grey'
-                }`}
-              >
-                AZ
-              </button>
-              <button
-                type="button"
-                onClick={() => setLanguage('en')}
-                className={`px-2 py-0.5 text-[10px] font-mono ${
-                  language === 'en' ? 'bg-espresso-900 text-cream-100' : 'text-muted-grey'
-                }`}
-              >
-                EN
-              </button>
+              {(['en', 'az', 'ru'] as const).map((lang) => (
+                <button
+                  key={lang}
+                  type="button"
+                  onClick={() => setLanguage(lang)}
+                  className={`px-1.5 py-0.5 text-[10px] font-mono uppercase ${
+                    language === lang ? 'bg-espresso-900 text-cream-100 font-semibold' : 'text-muted-grey'
+                  }`}
+                >
+                  {lang.toUpperCase()}
+                </button>
+              ))}
             </div>
 
             <button
@@ -176,11 +162,17 @@ export default function Header() {
           <div className="pt-8 mt-6 border-t border-beige-200 space-y-4">
             <div className="flex items-center gap-2 text-xs text-muted-grey font-mono">
               <MapPin className="w-4 h-4 text-caramel" />
-              <span>Nizami küç. 48 / Fəvvarələr Meydanı, Bakı</span>
+              <span>{content[language].space.addressBrief}</span>
             </div>
             <div className="flex items-center gap-2 text-xs text-muted-grey font-mono">
               <Clock className="w-4 h-4 text-caramel" />
-              <span>Hər gün: 08:00 – 23:00</span>
+              <span>
+                {language === 'az'
+                  ? 'Hər gün: 08:00 – 23:00'
+                  : language === 'ru'
+                  ? 'Ежедневно: 08:00 – 23:00'
+                  : 'Daily: 08:00 – 23:00'}
+              </span>
             </div>
 
             <a

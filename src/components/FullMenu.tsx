@@ -57,7 +57,13 @@ export default function FullMenu() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={language === 'az' ? 'Menyuda axtarış...' : 'Search menu...'}
+              placeholder={
+                language === 'az'
+                  ? 'Menyuda axtarış...'
+                  : language === 'ru'
+                  ? 'Поиск по меню...'
+                  : 'Search menu...'
+              }
               className="w-full bg-white border border-beige-200 px-4 py-3 pl-10 text-xs font-sans text-espresso-900 placeholder:text-muted-grey focus:outline-none focus:border-espresso-900 transition-colors"
             />
             <Search className="w-4 h-4 text-muted-grey absolute left-3.5 top-3.5" />
@@ -88,10 +94,18 @@ export default function FullMenu() {
         {filteredItems.length === 0 ? (
           <div className="bg-white border border-beige-200 p-12 text-center text-muted-grey">
             <p className="font-serif text-2xl text-espresso-900 mb-2">
-              {language === 'az' ? 'Heç bir məhsul tapılmadı' : 'No menu items found'}
+              {language === 'az'
+                ? 'Heç bir məhsul tapılmadı'
+                : language === 'ru'
+                ? 'Ничего не найдено'
+                : 'No menu items found'}
             </p>
             <p className="text-xs">
-              {language === 'az' ? 'Zəhmət olmasa axtarış sorğusunu dəyişin.' : 'Please adjust your search keywords.'}
+              {language === 'az'
+                ? 'Zəhmət olmasa axtarış sorğusunu dəyişin.'
+                : language === 'ru'
+                ? 'Пожалуйста, измените поисковый запрос.'
+                : 'Please adjust your search keywords.'}
             </p>
           </div>
         ) : (

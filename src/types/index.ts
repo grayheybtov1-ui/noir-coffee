@@ -1,42 +1,45 @@
-export type Language = 'az' | 'en';
+export type Language = 'az' | 'en' | 'ru';
+
+export type LocalizedString = Record<Language, string>;
+export type LocalizedStringArray = Record<Language, string[]>;
 
 export interface MenuItem {
   id: string;
-  name: { az: string; en: string };
+  name: LocalizedString;
   category: string;
   price: number;
-  description: { az: string; en: string };
+  description: LocalizedString;
   image: string;
   popular?: boolean;
-  tags?: { az: string[]; en: string[] };
+  tags?: LocalizedStringArray;
 }
 
 export interface SignatureCoffee {
   id: string;
   number: string;
-  name: { az: string; en: string };
-  tagline: { az: string; en: string };
-  description: { az: string; en: string };
+  name: LocalizedString;
+  tagline: LocalizedString;
+  description: LocalizedString;
   price: number;
-  notes: { az: string[]; en: string[] };
+  notes: LocalizedStringArray;
   image: string;
-  roastLevel: { az: string; en: string };
+  roastLevel: LocalizedString;
   origin: string;
 }
 
 export interface CultureStep {
   step: string;
-  title: { az: string; en: string };
-  subtitle: { az: string; en: string };
-  description: { az: string; en: string };
+  title: LocalizedString;
+  subtitle: LocalizedString;
+  description: LocalizedString;
   image: string;
-  detail: { az: string; en: string };
+  detail: LocalizedString;
 }
 
 export interface SpaceGalleryItem {
   id: string;
-  title: { az: string; en: string };
-  subtitle: { az: string; en: string };
+  title: LocalizedString;
+  subtitle: LocalizedString;
   image: string;
   aspect: string;
 }

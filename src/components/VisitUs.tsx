@@ -152,10 +152,18 @@ export default function VisitUs() {
             {/* Bottom bar with parking & metro tips */}
             <div className="bg-espresso-900 text-cream-100 p-4 text-xs font-mono flex flex-col sm:flex-row items-center justify-between gap-2 border-t border-espresso-800">
               <span className="text-cream-200/80">
-                {language === 'az' ? 'Metro: Sahil stansiyası (3 dəq piyada)' : 'Metro: Sahil station (3 min walk)'}
+                {language === 'az'
+                  ? 'Metro: Sahil stansiyası (3 dəq piyada)'
+                  : language === 'ru'
+                  ? 'Метро: станция Сахиль (3 мин пешком)'
+                  : 'Metro: Sahil station (3 min walk)'}
               </span>
               <span className="text-caramel">
-                {language === 'az' ? 'Yaxınlıqda yeraltı parkinq mövcuddur' : 'Underground parking available nearby'}
+                {language === 'az'
+                  ? 'Yaxınlıqda yeraltı parkinq mövcuddur'
+                  : language === 'ru'
+                  ? 'Рядом имеется подземная парковка'
+                  : 'Underground parking available nearby'}
               </span>
             </div>
 

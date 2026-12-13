@@ -115,7 +115,7 @@ export default function Footer() {
                 {t.contact}
               </h4>
               <p className="text-sm text-cream-200/80 font-light">
-                Tərlan Əliyarbəyov küç. 12, Fəvvarələr Meydanı, Bakı
+                {content[language].visit.addressValue}
               </p>
               <a
                 href="tel:+994124932026"
@@ -130,36 +130,45 @@ export default function Footer() {
                 {t.workingHours}
               </h4>
               <p className="text-xs font-mono text-cream-200/70">
-                B.e — Cümə: 08:00 – 23:00
+                {content[language].visit.hoursWeekday}
               </p>
               <p className="text-xs font-mono text-cream-200/70 mt-1">
-                Şənbə — Bazar: 09:00 – 00:00
+                {content[language].visit.hoursWeekend}
               </p>
             </div>
 
             {/* Language Selection in Footer */}
             <div className="pt-2">
               <span className="text-xs font-mono text-muted-grey uppercase block mb-2">
-                {language === 'az' ? 'Dil seçimi:' : 'Language:'}
+                {language === 'az' ? 'Dil seçimi:' : language === 'ru' ? 'Язык:' : 'Language:'}
               </span>
-              <div className="inline-flex items-center border border-espresso-700 bg-espresso-800 p-0.5">
+              <div className="inline-flex flex-wrap items-center border border-espresso-700 bg-espresso-800 p-0.5">
+                <button
+                  type="button"
+                  onClick={() => setLanguage('en')}
+                  className={`px-3 py-1 text-xs font-mono ${
+                    language === 'en' ? 'bg-caramel text-cream-100 font-semibold' : 'text-cream-200/70 hover:text-cream-100'
+                  }`}
+                >
+                  ENGLISH
+                </button>
                 <button
                   type="button"
                   onClick={() => setLanguage('az')}
                   className={`px-3 py-1 text-xs font-mono ${
-                    language === 'az' ? 'bg-caramel text-cream-100 font-semibold' : 'text-cream-200/70'
+                    language === 'az' ? 'bg-caramel text-cream-100 font-semibold' : 'text-cream-200/70 hover:text-cream-100'
                   }`}
                 >
                   AZƏRBAYCAN
                 </button>
                 <button
                   type="button"
-                  onClick={() => setLanguage('en')}
+                  onClick={() => setLanguage('ru')}
                   className={`px-3 py-1 text-xs font-mono ${
-                    language === 'en' ? 'bg-caramel text-cream-100 font-semibold' : 'text-cream-200/70'
+                    language === 'ru' ? 'bg-caramel text-cream-100 font-semibold' : 'text-cream-200/70 hover:text-cream-100'
                   }`}
                 >
-                  ENGLISH
+                  РУССКИЙ
                 </button>
               </div>
             </div>
@@ -178,7 +187,9 @@ export default function Footer() {
             onClick={scrollToTop}
             className="flex items-center gap-2 hover:text-cream-100 transition-colors uppercase tracking-wider"
           >
-            <span>{language === 'az' ? 'Yuxarı qayıt' : 'Back to top'}</span>
+            <span>
+              {language === 'az' ? 'Yuxarı qayıt' : language === 'ru' ? 'Наверх' : 'Back to top'}
+            </span>
             <ArrowUp className="w-4 h-4 text-caramel" />
           </button>
         </div>

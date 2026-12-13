@@ -93,7 +93,7 @@ export default function SignatureCoffees() {
             {/* Tasting Notes */}
             <div className="pt-4 border-t border-beige-100 flex flex-wrap items-center gap-2">
               <span className="text-[10px] font-mono uppercase text-muted-grey mr-1">
-                {language === 'az' ? 'Notlar:' : 'Notes:'}
+                {language === 'az' ? 'Notlar:' : language === 'ru' ? 'Ноты:' : 'Notes:'}
               </span>
               {signatureCoffees[0].notes[language].map((note) => (
                 <span
@@ -148,7 +148,7 @@ export default function SignatureCoffees() {
 
             <div className="pt-4 border-t border-beige-100 flex flex-wrap items-center gap-2">
               <span className="text-[10px] font-mono uppercase text-muted-grey mr-1">
-                {language === 'az' ? 'Notlar:' : 'Notes:'}
+                {language === 'az' ? 'Notlar:' : language === 'ru' ? 'Ноты:' : 'Notes:'}
               </span>
               {signatureCoffees[1].notes[language].map((note) => (
                 <span
@@ -203,7 +203,7 @@ export default function SignatureCoffees() {
 
             <div className="pt-4 border-t border-beige-100 flex flex-wrap items-center gap-2">
               <span className="text-[10px] font-mono uppercase text-muted-grey mr-1">
-                {language === 'az' ? 'Notlar:' : 'Notes:'}
+                {language === 'az' ? 'Notlar:' : language === 'ru' ? 'Ноты:' : 'Notes:'}
               </span>
               {signatureCoffees[2].notes[language].map((note) => (
                 <span
@@ -258,7 +258,7 @@ export default function SignatureCoffees() {
 
             <div className="pt-4 border-t border-beige-100 flex flex-wrap items-center gap-2">
               <span className="text-[10px] font-mono uppercase text-muted-grey mr-1">
-                {language === 'az' ? 'Notlar:' : 'Notes:'}
+                {language === 'az' ? 'Notlar:' : language === 'ru' ? 'Ноты:' : 'Notes:'}
               </span>
               {signatureCoffees[3].notes[language].map((note) => (
                 <span
